@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.fastballapi.com/v1/<tool>, JSON 
 ## FastballAPI at a glance
 
 - MLB data and odds API: MLB since 2015 plus college: pitches, plate appearances, box scores, odds by book. REST and MCP.
-- 23 tools, every one on the free plan. Each call costs 1 to 10 credits; the table below has every price.
+- 26 tools, every one on the free plan. Each call costs 1 to 10 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.fastballapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.fastballapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,9 +44,9 @@ Every tool works the same way: POST https://mcp.fastballapi.com/v1/<tool>, JSON 
 
 | Credits | Tools |
 | --- | --- |
-| 1 | list_teams, search_players |
+| 1 | list_teams, search_players, get_data_status |
 | 2 | get_games, get_schedule, get_standings, get_injuries, get_ratings |
-| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_pitch_mix, get_odds |
+| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_pitch_mix, get_odds, get_line_at_time, get_rest_and_travel |
 | 10 | get_plate_appearances, get_pitches, get_spray_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines |
 
 - get_odds: 5 credits a call, 10 for its bulk form (a whole day, card or league).
@@ -204,7 +204,7 @@ See [`examples/README.md`](examples/README.md) for details. Get a free key (500 
 - **Google Sheets:** `=SDHQ("fastballapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=fastballapi-mcp
 - **REST:** `POST https://mcp.fastballapi.com/v1/<tool>` with an `x-api-key` header: https://fastballapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=fastballapi-mcp
 
-## Tools (23)
+## Tools (26)
 
 | Tool | What it returns |
 |------|-----------------|
@@ -231,6 +231,9 @@ See [`examples/README.md`](examples/README.md) for details. Get a free key (500 
 | `get_prop_movement` | How one player's prop line moved before a game, every capture by sportsbook |
 | `get_market_odds` | Opening and closing lines by sportsbook for the first-5-innings and first-inning markets (history from May 2023) |
 | `get_alt_lines` | Alternate run lines and totals by sportsbook: every point on each book's ladder, opening and closing, from 2023 |
+| `get_line_at_time` | A sportsbook's line at a given moment against the close, for a game or a player prop |
+| `get_rest_and_travel` | A team's rest days, back-to-backs and travel, game by game |
+| `get_data_status` | How fresh each dataset is: last updated, update cadence and status |
 
 Leagues: mlb (default), ncaabase (NCAA Division I games we cover; pitch tools, spray charts and injuries are not offered for college).
 
