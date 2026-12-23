@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.fastballapi.com/v1/<tool>, JSON 
 ## FastballAPI at a glance
 
 - MLB data and odds API: MLB since 2015 plus college: pitches, plate appearances, box scores, odds by book. REST and MCP.
-- 35 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
+- 42 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.fastballapi.com/mcp (sign in when your client asks; no key needed)
 - REST: POST https://mcp.fastballapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,11 +44,11 @@ Every tool works the same way: POST https://mcp.fastballapi.com/v1/<tool>, JSON 
 
 | Credits | Tools |
 | --- | --- |
-| 0 | get_season_file |
-| 1 | list_teams, search_players, get_data_status |
+| 0 | watch, list_watches, unwatch, get_season_file |
+| 1 | get_watch_feed, get_changes_since, list_teams, search_players, get_data_status |
 | 2 | get_games, get_schedule, get_standings, get_injuries, get_ratings, get_rankings, get_probable_pitchers, get_lineups, get_transactions |
-| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_pitch_mix, get_odds, get_line_at_time, get_rest_and_travel, get_umpires, get_pitch_metrics, get_strength_of_schedule |
-| 10 | get_plate_appearances, get_pitches, get_spray_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines |
+| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_pitch_mix, get_odds, get_line_at_time, get_rest_and_travel, get_umpires, get_pitch_metrics, get_strength_of_schedule, get_predictions |
+| 10 | get_slate, get_plate_appearances, get_pitches, get_spray_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines |
 | 25 | get_book_accuracy |
 
 - get_odds: 5 credits a call, 10 for its bulk form (a whole day, card or league).
